@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  name         String?
+  passwordHash String?
+  role         Role          @default(STUDENT)
+  subjects     Subject[]
+  pyqs         PyqEntry[]
+  quizAttempts QuizAttempt[]
+  createdAt    DateTime      @default(now())
+}
+
+model Subject {
+  id           String        @id @default(cuid())
+  code         String
+  name         String
+  semester     Int           @default(3)
+  isBacklog    Boolean       @default(false)
+  credits      Int           @default(4)
+  accentColor  String        @default("#3B82F6")
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  units        Unit[]
+  quizAttempts QuizAttempt[]
+
+  @@index([userId])
+}
+
+model Unit {
+  id              String        @id @default(cuid())
+  unitNumber      Int
+  title           String
+  youtubeEmbedUrl String        @default("")
+  subjectId       String
+  subject         Subject       @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topics          Topic[]
+  quizAttempts    QuizAttempt[]
+
+  @@unique([subjectId, unitNumber])
+}
+
+model Topic {
+  id          String  @id @default(cuid())
+  title       String
+  completed   Boolean @default(false)
+  notes       String  @default("")
+  videoUrl    String  @default("")
+  resourceUrl String?
+  orderIndex  Int     @default(0)
+  unitId      String
+  unit        Unit    @relation(fields: [unitId], references: [id], onDelete: Cascade)
+}
+
+
+model QuizAttempt {
+  id         String   @id @default(cuid())
+  score      Int
+  total      Int
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjectId  String
+  subject    Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  unitId     String?
+  unit       Unit?    @relation(fields: [unitId], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+
+  @@index([userId, subjectId])
+}
+
+model PyqEntry {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjectCode String
+  unitNumber  Int      @default(1)
+  marks       String   @default("7M")
+  examSession String   @default("2024-25")
+  question    String
+  notes       String   @default("")
+  solutionUrl String?
+  solved      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}

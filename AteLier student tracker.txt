@@ -1,0 +1,4 @@
+DATABASE_URL="postgresql://postgres.pbugbsxnlqbznbuytvub:Shaddy786Ahmad@aws-1-ap-northeast-1.pooler.supabase.com:5432/postgres"
+SESSION_SECRET="679aa0fcc8e37a3da7b6224d7d251a8daebb1abf9e8aafd5e115aebc602290f3"
+AUTH_SECRET="a042b8989a4f00ef36a3c2ba3c4e8b00fc911d9311a7f740b3bc50732225bac4"
+ADMIN_EMAILS="shadankhan24680@gmail.com"

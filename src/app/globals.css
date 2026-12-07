@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Chillax', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: #F7F5EB;
+  color: #111111;
+  font-family: 'Chillax', -apple-system, BlinkMacSystemFont, sans-serif;
+}
